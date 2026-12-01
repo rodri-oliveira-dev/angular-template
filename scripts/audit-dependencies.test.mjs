@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { assessAudit } from './audit-dependencies.mjs';
+import { assessAudit, describeBlockingFindings } from './audit-dependencies.mjs';
 
 const advisory = {
   name: 'picomatch',
@@ -127,4 +127,18 @@ test('rejects cycles disconnected from the approved advisory', () => {
     nodes: ['node_modules/other'],
   };
   assert.throws(() => assessAudit(input, lockfile, beforeExpiry), /Unapproved/);
+});
+
+test('reports exact blocking advisory and locked version without changing the audit verdict', () => {
+  const input = report();
+  input.vulnerabilities.picomatch.severity = 'critical';
+  input.vulnerabilities.picomatch.via = [
+    { name: 'picomatch', url: 'https://github.com/advisories/GHSA-new', severity: 'critical' },
+  ];
+  const [finding] = describeBlockingFindings(input, lockfile);
+  assert.equal(finding.name, 'picomatch');
+  assert.equal(finding.severity, 'critical');
+  assert.equal(finding.nodes[0].version, '4.0.7');
+  assert.equal(finding.via[0].url, 'https://github.com/advisories/GHSA-new');
+  assert.throws(() => assessAudit(input, lockfile, beforeExpiry), /remediation/);
 });
