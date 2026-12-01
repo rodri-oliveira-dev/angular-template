@@ -16,6 +16,13 @@ test('defaults reproduce the recommended mock, routing, observability, and E2E b
 
   assert.ok(tree.files.includes('/sample-app/src/app/core/config/api.config.ts'));
   assert.ok(tree.files.includes('/sample-app/e2e/app.spec.ts'));
+  assert.ok(tree.files.includes('/sample-app/AGENTS.md'));
+  assert.match(
+    tree.readContent('/sample-app/AGENTS.md'),
+    /This project's Baseline target is Baseline Widely available\./,
+  );
+  assert.match(tree.readContent('/sample-app/docs/quality/README.md'), /Modern Web Guidance/);
+  assert.match(tree.readContent('/sample-app/docs/pt-BR/quality/README.md'), /Modern Web Guidance/);
 
   const packageJson = JSON.parse(tree.readContent('/sample-app/package.json'));
   assert.equal(packageJson.name, 'sample-app');
@@ -108,6 +115,7 @@ test('maps the maintained non-default option combination deterministically', asy
     style: 'css',
   });
 
+  assert.ok(tree.files.includes('/bff-portal/AGENTS.md'));
   assert.ok(tree.files.includes('/bff-portal/src/styles.css'));
   assert.ok(!tree.files.includes('/bff-portal/src/styles.scss'));
   assert.ok(!tree.files.includes('/bff-portal/src/app/app.routes.ts'));

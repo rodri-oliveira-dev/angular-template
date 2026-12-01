@@ -53,6 +53,7 @@ try {
     'dist/collection.json',
     'dist/ng-new/index.js',
     'dist/ng-new/schema.json',
+    'dist/ng-new/files/AGENTS.md',
     'dist/ng-new/files/angular.json',
     'dist/ng-new/files/gitignore.template',
     'dist/ng-new/files/package.json',

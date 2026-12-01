@@ -80,6 +80,26 @@ export function assessAudit(report, lockfile, now = new Date()) {
   return { waived: blocking.length, findings: blocking.length };
 }
 
+export function describeBlockingFindings(report, lockfile) {
+  return Object.entries(report?.vulnerabilities ?? {})
+    .filter(([, item]) => blockingSeverities.has(item?.severity))
+    .map(([name, item]) => ({
+      name,
+      severity: item.severity,
+      range: item.range,
+      nodes: (item.nodes ?? []).map((node) => ({
+        path: node,
+        version: lockfile?.packages?.[node]?.version,
+      })),
+      via: (item.via ?? []).map((via) =>
+        typeof via === 'string'
+          ? via
+          : { name: via?.name, url: via?.url, severity: via?.severity, range: via?.range },
+      ),
+      fixAvailable: item.fixAvailable,
+    }));
+}
+
 function main() {
   const result = spawnSync(
     process.platform === 'win32' ? 'npm.cmd' : 'npm',
@@ -101,7 +121,15 @@ function main() {
   const lockfile = JSON.parse(
     readFileSync(new URL('../package-lock.json', import.meta.url), 'utf8'),
   );
-  const verdict = assessAudit(report, lockfile);
+  let verdict;
+  try {
+    verdict = assessAudit(report, lockfile);
+  } catch (error) {
+    for (const finding of describeBlockingFindings(report, lockfile)) {
+      console.error(`Blocking npm audit finding: ${JSON.stringify(finding)}`);
+    }
+    throw error;
+  }
   if (![0, 1].includes(result.status) || (result.status === 1 && verdict.findings === 0)) {
     throw new Error(`npm audit failed unexpectedly (exit code ${result.status}).`);
   }
