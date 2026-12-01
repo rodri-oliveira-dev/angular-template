@@ -78,6 +78,29 @@ Budgets do build de produção permanecem aplicados em `angular.json`:
 
 Alterações de budget devem ser explícitas e justificadas no pull request, em vez de simplesmente aumentadas para fazer um build passar.
 
+## Modern Web Guidance (opcional)
+
+O [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance?hl=pt-br) fornece orientações sobre a plataforma web para agentes de programação. É um recurso de desenvolvimento, não uma dependência de runtime nem um substituto para Angular, acessibilidade, segurança ou quality gates.
+
+O [AGENTS.md](../../../AGENTS.md) na raiz define a meta Baseline padrão e acompanha os workspaces gerados. Consumidores podem adaptar a meta aos navegadores suportados, mediante decisão explícita de compatibilidade.
+
+Para habilitar o recurso no Codex, siga as [instruções oficiais de instalação](https://developer.chrome.com/docs/modern-web-guidance/get-started?hl=pt-br):
+
+```bash
+codex plugin marketplace add GoogleChrome/modern-web-guidance
+codex plugin add modern-web-guidance@googlechrome
+```
+
+A instalação é voluntária no ambiente do agente. Revise antes o publicador, a versão e o escopo da instalação; use uma versão aprovada para execução reproduzível. A geração de workspaces, a instalação npm, o build e a CI não disparam a instalação.
+
+Para uma auditoria consultiva de modernização, execute o scanner na raiz do workspace com uma versão exata e revisada da CLI (substitua `<version>`):
+
+```bash
+npx modern-web-guidance@<version> legacy-scan src --json
+```
+
+Inspecione cada resultado em contexto, verifique o suporte dos navegadores e eventuais fallbacks, e proponha alterações focadas apenas quando houver benefício mensurável ou funcional. O scan não certifica conformidade nem constitui um gate bloqueante. Preserve as fronteiras de segurança existentes e valide alterações com lint, testes unitários, build e testes de navegador pertinentes. Use medições em runtime para sustentar afirmações de performance.
+
 ## Quality gate local
 
 Antes de abrir ou aprovar um pull request, execute:

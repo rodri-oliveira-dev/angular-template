@@ -17,6 +17,7 @@ const templateEntries = [
   '.prettierignore',
   '.prettierrc.json',
   '.zap',
+  'AGENTS.md',
   'angular.json',
   'angular-template.code-workspace',
   'CHANGELOG.md',

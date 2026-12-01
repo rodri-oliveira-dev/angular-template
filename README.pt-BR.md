@@ -28,6 +28,7 @@ O modo padrão de desenvolvimento usa um mock em memória. Assim, um checkout no
 - npm com `package-lock.json` versionado
 - Vitest pelo builder nativo de testes unitários do Angular
 - testes de browser com Playwright
+- orientações de plataforma web para agentes via [AGENTS.md](AGENTS.md) e Modern Web Guidance opcional
 - ESLint + Prettier
 - gate de cobertura de 85% para statements, branches, functions e lines
 - CodeQL, Codecov, CodeRabbit, Dependabot, npm audit e OWASP ZAP

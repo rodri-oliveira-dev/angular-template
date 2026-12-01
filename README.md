@@ -29,6 +29,7 @@ The default development mode uses an in-memory mock, so a fresh checkout runs wi
 - Vitest through Angular's native unit-test builder
 - Playwright browser tests
 - ESLint + Prettier
+- agent-ready web platform guidance via [AGENTS.md](AGENTS.md) and optional Modern Web Guidance
 - coverage gate of 85% for statements, branches, functions, and lines
 - CodeQL, Codecov, CodeRabbit, Dependabot, npm audit, and OWASP ZAP
 - same-origin optional BFF integration with XSRF support
