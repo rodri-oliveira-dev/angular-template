@@ -13,7 +13,7 @@
 
 Template Angular pronto para produção, focado em arquitetura sustentável, fronteiras seguras entre browser e BFF, quality gates automatizados, testes e observabilidade.
 
-**Demo online:** https://rodri-oliveira-dev.github.io/angular-template/ — uma vitrine estática no GitHub Pages que sempre usa o mock local e nunca exige o BFF.
+**Demo online:** https://rodrioliveira.com/angular-template/ — uma vitrine estática no GitHub Pages que sempre usa o mock local e nunca exige o BFF.
 
 O modo padrão de desenvolvimento usa um mock em memória. Assim, um checkout novo funciona sem backend, conta em cloud, banco de dados, provedor de identidade ou qualquer outra infraestrutura externa.
 
