@@ -13,7 +13,7 @@
 
 Production-ready Angular starter focused on maintainable architecture, secure browser/BFF boundaries, automated quality gates, testing, and observability.
 
-**Live demo:** https://rodri-oliveira-dev.github.io/angular-template/ — a static GitHub Pages showcase that always uses the local mock and never requires the BFF.
+**Live demo:** https://rodrioliveira.com/angular-template/ — a static GitHub Pages showcase that always uses the local mock and never requires the BFF.
 
 The default development mode uses an in-memory mock, so a fresh checkout runs without a backend, cloud account, database, identity provider, or other external infrastructure.
 
