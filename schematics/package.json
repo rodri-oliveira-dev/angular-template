@@ -40,13 +40,13 @@
     "prepack": "npm test"
   },
   "dependencies": {
-    "@angular-devkit/core": "22.3.0",
-    "@angular-devkit/schematics": "22.3.0",
-    "@schematics/angular": "22.3.0",
+    "@angular-devkit/core": "22.3.2",
+    "@angular-devkit/schematics": "22.3.2",
+    "@schematics/angular": "22.3.2",
     "jsonc-parser": "3.3.1",
-    "prettier": "3.10.1"
+    "prettier": "3.10.3"
   },
   "devDependencies": {
-    "typescript": "~7.0.2"
+    "typescript": "~7.1.2"
   }
 }
